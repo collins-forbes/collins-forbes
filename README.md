@@ -12,7 +12,22 @@ Institutional-grade forex macroeconomic intelligence terminal with live auto-upd
 - Frankfurter FX rates
 - Yahoo Finance quote feed (VIX, DXY, SPX, US10Y, Gold, Oil)
 
-## Quick start
+## Run it live (Docker)
+1. Export required provider keys:
+   ```bash
+   export TRADING_ECONOMICS_KEY=your_key
+   export NEWS_API_KEY=your_key
+   ```
+2. Start the full stack:
+   ```bash
+   docker compose up --build
+   ```
+3. Open the terminal UI:
+   ```text
+   http://localhost:3000
+   ```
+
+## Run locally (without Docker)
 1. Install dependencies:
    ```bash
    npm install

@@ -3,13 +3,10 @@
   "private": true,
   "workspaces": ["backend", "frontend"],
   "scripts": {
-    "dev": "concurrently \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev": "bash scripts/dev.sh",
     "dev:backend": "npm --workspace backend run dev",
     "dev:frontend": "npm --workspace frontend run dev",
     "lint": "npm --workspace frontend run lint",
     "typecheck": "npm --workspace backend run typecheck && npm --workspace frontend run typecheck"
-  },
-  "devDependencies": {
-    "concurrently": "^9.1.2"
   }
 }

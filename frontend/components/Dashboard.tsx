@@ -30,6 +30,9 @@ export default function Dashboard() {
   }, []);
 
   const crossPairs = useMemo(() => (snapshot?.crossPairs || []).filter((p) => p.pair.includes(search.toUpperCase())), [snapshot, search]);
+  const macroUpdated = snapshot?.lastUpdated?.macro;
+  const newsUpdated = snapshot?.lastUpdated?.news;
+  const calendarUpdated = snapshot?.lastUpdated?.calendar;
 
   return (
     <div className="min-h-screen grid grid-cols-[260px_1fr]">
@@ -49,13 +52,13 @@ export default function Dashboard() {
 
       <main className="p-5 space-y-4">
         <div className="card overflow-hidden whitespace-nowrap">
-          <div className="animate-pulse text-sm">{(snapshot?.news || []).slice(0, 8).map((n) => `${n.source}: ${n.title}`).join(" • ") || "Connecting to verified news wires..."}</div>
+          <div className="animate-pulse text-sm">{(snapshot?.news || []).slice(0, 8).map((n) => `${n.source}: ${n.title}`).join(" • ") || "Connecting to verified news wires..."} <span className="text-xs text-slate-500">(Updated: {newsUpdated ? new Date(newsUpdated).toLocaleTimeString() : "--"})</span></div>
         </div>
 
         <div className="grid grid-cols-3 gap-4">
           <section className="card col-span-2">
             <div className="flex justify-between items-center mb-3">
-              <h2 className="font-semibold">Master Scoreboard</h2>
+              <div><h2 className="font-semibold">Master Scoreboard</h2><p className="text-xs text-slate-500">Last updated: {macroUpdated ? new Date(macroUpdated).toLocaleTimeString() : "--"}</p></div>
               <div className="flex gap-2">
                 <button className="px-3 py-1 border rounded-md" onClick={() => setView("heatmap")}>Heatmap</button>
                 <button className="px-3 py-1 border rounded-md" onClick={() => setView("table")}>Table</button>
@@ -80,6 +83,7 @@ export default function Dashboard() {
 
           <section className="card">
             <h2 className="font-semibold">Risk Sentiment</h2>
+            <p className="text-xs text-slate-500">Last updated: {macroUpdated ? new Date(macroUpdated).toLocaleTimeString() : "--"}</p>
             <p className="text-3xl font-bold mt-2">{snapshot?.riskSentiment?.score ?? "--"}</p>
             <p>{snapshot?.riskSentiment?.classification || "Loading"}</p>
             <p className="text-xs mt-2">Safe/Risk Buckets: {(snapshot?.riskSentiment?.highlights || []).join(", ")}</p>
@@ -87,7 +91,7 @@ export default function Dashboard() {
 
           <section className="card col-span-2">
             <div className="flex justify-between items-center">
-              <h2 className="font-semibold">Cross Pairs</h2>
+              <div><h2 className="font-semibold">Cross Pairs</h2><p className="text-xs text-slate-500">Last updated: {macroUpdated ? new Date(macroUpdated).toLocaleTimeString() : "--"}</p></div>
               <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search pair" className="border rounded px-2 py-1" />
             </div>
             <div className="max-h-72 overflow-auto mt-2 text-sm space-y-2">
@@ -103,6 +107,7 @@ export default function Dashboard() {
 
           <section className="card">
             <h2 className="font-semibold">Top Movers</h2>
+            <p className="text-xs text-slate-500">Last updated: {macroUpdated ? new Date(macroUpdated).toLocaleTimeString() : "--"}</p>
             <ul className="text-sm mt-2 space-y-1">
               {(snapshot?.topMovers || []).slice(0, 10).map((m) => <li key={m.pair}>{m.pair} {m.direction} {m.changePct}</li>)}
             </ul>
@@ -110,6 +115,7 @@ export default function Dashboard() {
 
           <section className="card col-span-3">
             <h2 className="font-semibold">Economic Calendar</h2>
+            <p className="text-xs text-slate-500">Last updated: {calendarUpdated ? new Date(calendarUpdated).toLocaleTimeString() : "--"}</p>
             <div className="grid grid-cols-5 gap-2 text-xs mt-2">
               {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"].map((day) => (
                 <div key={day} className="border rounded-lg p-2">
