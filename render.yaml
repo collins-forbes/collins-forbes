@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: forex-fundamentals-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm install && npm --workspace backend run build
+    startCommand: npm --workspace backend run start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: PORT
+        value: 10000
+      - key: FRONTEND_ORIGIN
+        value: https://forex-fundamentals-web.onrender.com
+      - key: JWT_SECRET
+        generateValue: true
+      - key: POSTGRES_URL
+        fromDatabase:
+          name: forex-fundamentals-db
+          property: connectionString
+      - key: REDIS_URL
+        value: ""
+      - key: TRADING_ECONOMICS_KEY
+        sync: false
+      - key: NEWS_API_KEY
+        sync: false
+      - key: ALPHA_VANTAGE_KEY
+        sync: false
+      - key: FRED_API_KEY
+        sync: false
+
+  - type: web
+    name: forex-fundamentals-web
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm install && npm --workspace frontend run build
+    startCommand: npm --workspace frontend run start -- --port 10000
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: NEXT_PUBLIC_BACKEND_URL
+        value: https://forex-fundamentals-api.onrender.com
+      - key: NEXT_PUBLIC_BACKEND_WS
+        value: https://forex-fundamentals-api.onrender.com
+
+databases:
+  - name: forex-fundamentals-db
+    plan: free

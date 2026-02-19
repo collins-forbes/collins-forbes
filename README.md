@@ -12,7 +12,31 @@ Institutional-grade forex macroeconomic intelligence terminal with live auto-upd
 - Frankfurter FX rates
 - Yahoo Finance quote feed (VIX, DXY, SPX, US10Y, Gold, Oil)
 
-## Run it live (Docker)
+## Launch on a free domain (Render)
+This repo includes `render.yaml` for one-click Blueprint deployment to free `*.onrender.com` domains.
+
+### 1) Push this repo to GitHub
+```bash
+git push origin work
+```
+
+### 2) Deploy Blueprint on Render
+1. Sign in to Render
+2. New + → Blueprint
+3. Select this repository
+4. Confirm services from `render.yaml`
+5. Set secrets:
+   - `TRADING_ECONOMICS_KEY`
+   - `NEWS_API_KEY`
+
+Render will launch:
+- Frontend: `https://forex-fundamentals-web.onrender.com` (free domain)
+- Backend: `https://forex-fundamentals-api.onrender.com` (free domain)
+
+### 3) Optional custom free domain mapping
+Use a free subdomain provider like DuckDNS and CNAME it to your Render frontend host.
+
+## Run it live (Docker, local)
 1. Export required provider keys:
    ```bash
    export TRADING_ECONOMICS_KEY=your_key
